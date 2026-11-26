@@ -1,0 +1,379 @@
+/* ============ 品牌与字体 ============ */
+:root {
+  --vp-c-brand-1: #0a6ddb;
+  --vp-c-brand-2: #0a84ff;
+  --vp-c-brand-3: #3aa0ff;
+  --vp-c-brand-soft: rgba(10, 132, 255, 0.14);
+
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --vp-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+.dark {
+  --vp-c-brand-1: #4aa8ff;
+  --vp-c-brand-2: #3aa0ff;
+  --vp-c-brand-3: #6fbcff;
+  --vp-c-brand-soft: rgba(74, 168, 255, 0.16);
+}
+
+/* 首页 Hero 用全宽负边距，兜一层横向裁切防止出现横向滚动条 */
+html {
+  overflow-x: clip;
+}
+
+/* 正文中文行高与字重偏舒适 */
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.78;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+.vp-doc th {
+  white-space: nowrap;
+}
+
+/* 行内代码不要挤压中文 */
+.vp-doc :not(pre) > code {
+  white-space: nowrap;
+  font-size: 0.86em;
+}
+
+/* ============ 首页导航：Hero 是深色，导航跟着变深 ============ */
+body:has(.et-hero) {
+  /* 主题里 --vp-nav-bg-color 在 :root 就解析成了浅色，必须在 body 层重新赋值 */
+  --vp-nav-bg-color: rgba(8, 7, 15, 0.72);
+}
+
+body:has(.et-hero) .VPNav {
+  --vp-c-text-1: #ecedf4;
+  --vp-c-text-2: #a5a7b9;
+  --vp-c-text-3: #7c7e91;
+  --vp-c-bg: #08070f;
+  --vp-c-bg-alt: #08070f;
+  --vp-c-bg-elv: #12111f;
+  --vp-c-bg-soft: #12111f;
+  --vp-c-divider: rgba(255, 255, 255, 0.1);
+  --vp-c-gutter: rgba(255, 255, 255, 0.07);
+}
+
+body:has(.et-hero) .VPNavBar {
+  background-color: rgba(8, 7, 15, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: saturate(170%) blur(14px);
+  backdrop-filter: saturate(170%) blur(14px);
+}
+
+body:has(.et-hero) .VPNavBarTitle .title,
+body:has(.et-hero) .VPNavBarMenuLink {
+  color: #ecedf4;
+}
+
+body:has(.et-hero) .VPNavBarMenuGroup .text {
+  color: #ecedf4;
+}
+
+body:has(.et-hero) .DocSearch-Button {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body:has(.et-hero) .DocSearch-Button-Placeholder,
+body:has(.et-hero) .DocSearch-Button-Key {
+  color: #9d9fb2;
+}
+
+/* 下拉面板可能被 teleport 到 body，变量要在面板自身再写一遍 */
+body:has(.et-hero) .VPMenu {
+  --vp-c-bg-elv: #12111f;
+  --vp-c-text-1: #ecedf4;
+  --vp-c-text-2: #a5a7b9;
+  --vp-c-divider: rgba(255, 255, 255, 0.1);
+  --vp-c-gutter: rgba(255, 255, 255, 0.07);
+  background-color: #12111f;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body:has(.et-hero) .VPMenu a,
+body:has(.et-hero) .VPMenu .label,
+body:has(.et-hero) .VPMenu .text {
+  color: #ecedf4;
+}
+
+body:has(.et-hero) .VPMenu a:hover {
+  color: #4aa8ff;
+}
+
+/* ============ 首页自定义区块 ============ */
+.et-sec {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 76px 24px 8px;
+}
+
+.et-sec--tight {
+  padding-top: 44px;
+}
+
+.et-eyebrow {
+  display: inline-block;
+  margin: 0 0 14px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .et-h2,
+.et-h2 {
+  margin: 0 0 10px;
+  border-top: 0;
+  padding-top: 0;
+  font-size: 34px;
+  line-height: 1.28;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-text-1);
+}
+
+.et-sub {
+  margin: 0 auto 38px;
+  max-width: 640px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+
+.et-center {
+  text-align: center;
+}
+
+/* 编号能力网格 */
+.et-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.et-card {
+  position: relative;
+  padding: 26px 24px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.et-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--vp-c-brand-2);
+  box-shadow: 0 14px 34px rgba(16, 26, 52, 0.09);
+}
+
+/* 首卡（追剧日历）稍微提一亮，作为招牌功能 */
+.et-card--hero {
+  border-color: rgba(94, 92, 230, 0.32);
+  background:
+    radial-gradient(420px 180px at 100% 0%, rgba(122, 92, 255, 0.1), transparent 70%),
+    var(--vp-c-bg-soft);
+}
+
+.dark .et-card--hero {
+  border-color: rgba(122, 92, 255, 0.38);
+}
+
+.dark .et-card:hover {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+}
+
+.et-num {
+  display: inline-block;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  padding: 2px 9px;
+  border-radius: 7px;
+  margin-bottom: 13px;
+}
+
+.et-card h3 {
+  margin: 0 0 7px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--vp-c-text-1);
+  border: 0;
+  padding: 0;
+}
+
+.et-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.et-card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 快速开始三栏 */
+.et-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.et-step {
+  padding: 24px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.et-step .k {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(150deg, #0a84ff, #5e5ce6);
+  margin-bottom: 12px;
+}
+
+.et-step h4 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.et-step p {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+/* 底部引导条 */
+.et-support {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 30px 34px;
+  border-radius: 20px;
+  border: 1px solid var(--vp-c-divider);
+  background:
+    radial-gradient(620px 220px at 100% 0%, rgba(122, 92, 255, 0.12), transparent 72%),
+    radial-gradient(520px 200px at 0% 100%, rgba(10, 132, 255, 0.1), transparent 70%),
+    var(--vp-c-bg-soft);
+}
+
+.et-support-txt {
+  min-width: 0;
+  flex: 1 1 420px;
+}
+
+.et-support h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.et-support p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--vp-c-text-2);
+}
+
+.et-support-act {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.et-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--vp-c-brand-2);
+  text-decoration: none;
+  transition: transform 0.18s ease, filter 0.18s ease;
+  white-space: nowrap;
+}
+
+/* .vp-doc a 的优先级高于单个类名，必须显式压回去，否则蓝底蓝字看不见 */
+.vp-doc .et-btn {
+  color: #fff;
+  border-bottom: 0;
+}
+
+.vp-doc .et-btn:hover {
+  color: #fff;
+}
+
+.et-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.et-btn--ghost {
+  color: var(--vp-c-text-1);
+  background: transparent;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .et-btn--ghost {
+  color: var(--vp-c-text-1);
+  border: 1px solid var(--vp-c-divider);
+}
+
+.et-btn--ghost:hover {
+  border-color: var(--vp-c-brand-2);
+  color: var(--vp-c-brand-1);
+  filter: none;
+}
+
+.vp-doc .et-btn--ghost:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-2);
+}
+
+@media (max-width: 860px) {
+  .et-grid,
+  .et-steps {
+    grid-template-columns: 1fr;
+  }
+  .et-h2 {
+    font-size: 27px;
+  }
+  .et-sec {
+    padding-top: 56px;
+  }
+  .et-support {
+    padding: 24px 20px;
+  }
+}
