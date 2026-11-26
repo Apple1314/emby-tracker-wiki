@@ -336,7 +336,7 @@ const cells: Cell[] = [
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px 8px;
+  gap: 10px 8px;
   padding-top: 6px;
 }
 
